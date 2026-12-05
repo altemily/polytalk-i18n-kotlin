@@ -20,6 +20,17 @@ application {
     mainClass.set("com.ariane.polytalk.MainKt")
 }
 
+dependencies {
+    testImplementation(kotlin("test-junit5"))
+    testImplementation(platform("org.junit:junit-bom:5.13.4"))
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
 tasks.named<JavaExec>("run") {
     standardInput = System.`in`
 }
