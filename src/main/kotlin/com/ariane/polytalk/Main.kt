@@ -11,15 +11,15 @@ fun main() {
     println("3 - Español")
     print("Opção: ")
 
-    val option = readLine()?.trim()
+    val option = readlnOrNull()?.trim()
 
     val locale = when (option) {
-        "1" -> Locale("pt", "BR")
-        "2" -> Locale("en", "US")
-        "3" -> Locale("es", "ES")
+        "1" -> Locale.of("pt", "BR")
+        "2" -> Locale.of("en", "US")
+        "3" -> Locale.of("es", "ES")
         else -> {
             println("Opção inválida. Usando Português como padrão.")
-            Locale("pt", "BR")
+            Locale.of("pt", "BR")
         }
     }
 
